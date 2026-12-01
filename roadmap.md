@@ -1,8 +1,9 @@
 # Corrections paiements
-- [ ] Compléter les captures GPS début, fin et saisie manuelle avec précision et niveaux.
-- [ ] Réserver les résultats de position à l’admin, y compris les accès aux données.
-- [ ] Garder une seule alerte rouge par cours jusqu’à vérification admin, indépendamment du parent.
-- [ ] Tester les seuils, la confidentialité et le parcours de pointage.
+- [x] Compléter les captures GPS début, fin et saisie manuelle avec précision et niveaux.
+- [x] Réserver les résultats de position à l’admin, y compris les accès aux données.
+- [x] Garder une seule alerte rouge par cours jusqu’à vérification admin, indépendamment du parent.
+- [x] Tester les seuils, la capture GPS et son refus, les droits de lecture, les affichages admin mobile/ordinateur et la vérification d’une alerte temporaire ; supprimer l’essai.
+- [ ] Vérifier les trois pointages depuis un compte maître réel : création du compte temporaire refusée ; aucun accès maître autorisé pour ce test.
 - [x] Afficher l’invitation aux notifications à chaque connexion, avec report par session et installation iPhone.
 - [x] Envoyer côté serveur les notifications de fin de cours et de paiement signalé, sans doublons.
 - [x] Nettoyer les alertes traitées et synchroniser les listes et la pastille admin.

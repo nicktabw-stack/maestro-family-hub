@@ -13,6 +13,7 @@ import { useServerFn } from '@tanstack/react-start';
 import { demarrerCoursAvecPosition, terminerCoursEtNotifier, saisirCoursEtNotifier } from '@/lib/notification-actions.functions';
 import { captureCoursePosition, COURSE_SAFE_FIELDS } from '@/lib/course-position';
 import { Button } from '@/components/ui/button';
+import { validerSaisieManuelle } from '@/lib/pointage-rules';
 
 export const Route = createFileRoute("/_authenticated/maitre")({
   head: () => ({ meta: [
@@ -152,6 +153,8 @@ function EspaceMaitre() {
       manualRequest.current ??= crypto.randomUUID();
       const requestId = manualRequest.current;
       const heures = { ...saisie };
+      const invalide = validerSaisieManuelle(heures.date, heures.debut, heures.fin);
+      if (invalide) throw new Error(invalide);
       const position = await capturer(enfantId);
       return manuelServeur({ data: { requestId, enfantId, ...heures, position } });
     },
@@ -162,7 +165,7 @@ function EspaceMaitre() {
       manualRequest.current = null;
       rafraichir();
     },
-    onError: () => setMessageCours('Enregistrement impossible. Réessayez.'),
+    onError: (e) => setMessageCours(e instanceof Error && e.message && !e.message.startsWith('Impossible') ? e.message : 'Enregistrement impossible. Réessayez.'),
   });
 
   if (isLoading) return <Chargement />;
@@ -263,6 +266,8 @@ function EspaceMaitre() {
                       <input
                         aria-label="Date du cours"
                         type="date"
+                        min={new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10)}
+                        max={new Date().toISOString().slice(0, 10)}
                         className={champ}
                         value={saisie.date}
                         onChange={(e) => setSaisie((v) => ({ ...v, date: e.target.value }))}
@@ -296,6 +301,7 @@ function EspaceMaitre() {
                       >
                         {enregistrerManuel.isPending ? 'Pointage…' : 'Enregistrer ces heures'}
                       </Button>
+                      {enregistrerManuel.isError && <p role="alert" className="text-xs text-destructive">{messageCours}</p>}
                     </div>
                   ) : null}
                 </li>

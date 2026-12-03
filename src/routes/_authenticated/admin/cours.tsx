@@ -10,6 +10,7 @@ import { StatutBadge, libelleCours } from "@/components/statut-badge";
 import { formatJourCourt } from "@/lib/format";
 import { COURSE_SAFE_FIELDS } from '@/lib/course-position';
 import { CoursePositionAdmin } from '@/components/course-position-admin';
+import { estDureeTresCourte } from '@/lib/pointage-rules';
 
 export const Route = createFileRoute("/_authenticated/admin/cours")({
   head: () => ({ meta: [
@@ -118,6 +119,9 @@ function HistoriqueCours() {
                       <StatutBadge ton="info">
                         <Clock className="mr-1 h-3 w-3" /> Temps réel
                       </StatutBadge>
+                    )}
+                    {estDureeTresCourte(c.debut_reel, c.fin_reelle) && (
+                      <StatutBadge ton="alerte">Durée très courte</StatutBadge>
                     )}
                     {c.confirme_famille ? (
                       <StatutBadge ton="succes">

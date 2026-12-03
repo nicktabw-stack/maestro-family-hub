@@ -57,6 +57,13 @@
       "when": 1795513282029,
       "tag": "0007_private_course_position_checks",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796287133657,
+      "tag": "0008_manual_course_time_limits",
+      "breakpoints": true
     }
   ]
 }

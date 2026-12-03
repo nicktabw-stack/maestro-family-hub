@@ -30,6 +30,8 @@ export const saisirCoursEtNotifier = createServerFn({ method: 'POST' })
   .inputValidator((input) => z.object({ requestId: z.string().uuid(), enfantId: z.string().uuid(), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), debut: z.string().regex(/^\d{2}:\d{2}$/), fin: z.string().regex(/^\d{2}:\d{2}$/), matiere: z.string().max(200), position: coursePositionSchema }).parse(input))
   .handler(async ({ data, context }) => {
     const { data: id, error } = await context.supabase.rpc('pointer_cours', { _action: 'manuel', _position: data.position, _request_id: data.requestId, _enfant_id: data.enfantId, _date: data.date, _debut: data.debut, _fin: data.fin, _matiere: data.matiere.trim() });
+    if (error?.message?.includes('SAISIE_FUTURE')) throw new Error('L’heure de fin ne peut pas être dans le futur.');
+    if (error?.message?.includes('SAISIE_TROP_ANCIENNE')) throw new Error('La saisie manuelle est limitée aux 7 derniers jours.');
     if (error || !id) throw new Error('Impossible d’enregistrer les heures.');
     const { dispatchNotification } = await import('./notification-events.server');
     try {

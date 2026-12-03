@@ -27,6 +27,7 @@ export type Database = {
           remplace_affectation_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actif?: boolean
           created_at?: string
@@ -90,6 +91,7 @@ export type Database = {
           verifie_at: string | null
           verifie_par: string | null
         }
+        ComputedFields: never
         Insert: {
           cours_id?: string | null
           created_at?: string
@@ -163,6 +165,7 @@ export type Database = {
           updated_at: string
           visible_famille: boolean
         }
+        ComputedFields: never
         Insert: {
           commentaire?: string | null
           created_at?: string
@@ -230,6 +233,7 @@ export type Database = {
           statut: Database["public"]["Enums"]["cours_statut"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           compte_rendu?: string | null
           confirme_famille?: boolean
@@ -313,6 +317,7 @@ export type Database = {
           precision_m: number | null
           raison: string | null
         }
+        ComputedFields: never
         Insert: {
           capture_at?: string
           cours_id: string
@@ -360,6 +365,7 @@ export type Database = {
           remarques: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actif?: boolean
           created_at?: string
@@ -411,6 +417,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           actif?: boolean
           adresse?: string | null
@@ -463,6 +470,7 @@ export type Database = {
           validated_by: string | null
           zone: string | null
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           cni_path?: string | null
@@ -505,6 +513,7 @@ export type Database = {
           request_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cours_id: string
           request_id: string
@@ -541,6 +550,7 @@ export type Database = {
           statut: Database["public"]["Enums"]["paiement_statut"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date_paiement?: string | null
@@ -590,6 +600,7 @@ export type Database = {
           telephone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -616,6 +627,7 @@ export type Database = {
           id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_id: string
@@ -648,6 +660,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -675,6 +688,7 @@ export type Database = {
           recipient_ids: string[]
           resource_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           body: string
@@ -704,6 +718,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -723,9 +738,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_admin_role: { Args: never; Returns: boolean }
+      claim_admin_role: { Args: Record<PropertyKey, never>; Returns: boolean }
       confirmer_cours: { Args: { _cours_id: string }; Returns: undefined }
-      current_maitre_id: { Args: never; Returns: string }
+      current_maitre_id: { Args: Record<PropertyKey, never>; Returns: string }
       demarrer_cours: {
         Args: {
           _enfant_id: string
@@ -787,7 +802,7 @@ export type Database = {
         }
         Returns: string
       }
-      signaler_paiement: { Args: never; Returns: string }
+      signaler_paiement: { Args: Record<PropertyKey, never>; Returns: string }
       terminer_cours: { Args: { _cours_id: string }; Returns: undefined }
       verifier_position_cours: {
         Args: { _cours_id: string }

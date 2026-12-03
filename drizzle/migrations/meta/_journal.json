@@ -64,6 +64,13 @@
       "when": 1796287133657,
       "tag": "0008_manual_course_time_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796287750459,
+      "tag": "0009_affectation_planning",
+      "breakpoints": true
     }
   ]
 }

@@ -24,6 +24,7 @@ export type Database = {
           id: string
           maitre_id: string
           motif_remplacement: string | null
+          planning: NonNullable<Json>
           remplace_affectation_id: string | null
           updated_at: string
         }
@@ -37,6 +38,7 @@ export type Database = {
           id?: string
           maitre_id: string
           motif_remplacement?: string | null
+          planning?: NonNullable<Json>
           remplace_affectation_id?: string | null
           updated_at?: string
         }
@@ -49,6 +51,7 @@ export type Database = {
           id?: string
           maitre_id?: string
           motif_remplacement?: string | null
+          planning?: NonNullable<Json>
           remplace_affectation_id?: string | null
           updated_at?: string
         }

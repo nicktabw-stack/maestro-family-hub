@@ -1,0 +1,1 @@
+ALTER TABLE public.affectations ADD COLUMN planning jsonb NOT NULL DEFAULT '[]'::jsonb;

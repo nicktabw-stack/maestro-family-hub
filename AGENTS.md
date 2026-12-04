@@ -21,3 +21,4 @@
 - Notification invitation dismissal is keyed to the authenticated sign-in timestamp in sessionStorage, so deferral lasts only for that login session.
 - Store course location checks in an admin-only RLS table; grant only safe course columns to authenticated readers so non-admin queries cannot expose GPS or assessment data.
 - Capture each course phase through one authenticated atomic database action, reusing existing course and notification logic; course-linked unique alerts stay open until explicit admin verification.
+- Weekly schedules live in affectations.planning (jsonb, ISO weekdays 1-7); upcoming sessions and 'Hors planning' are derived in src/lib/planning.ts so all views agree.

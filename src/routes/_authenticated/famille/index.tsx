@@ -9,7 +9,6 @@ import { AppShell } from "@/components/app-shell";
 import { Chargement, EtatVide } from "@/components/chargement";
 import {
   StatutBadge,
-  libelleCours,
   libellePaiementComplet,
   tonPaiementComplet,
 } from "@/components/statut-badge";
@@ -19,7 +18,8 @@ import { LIEN_PAIEMENT_WAVE, ACTUALISATION_PAIEMENTS_MS, montantPaiementConfirme
 import { AssistantPaiement } from "@/components/assistant-paiement";
 import { useServerFn } from '@tanstack/react-start';
 import { signalerPaiementEtNotifier } from '@/lib/notification-actions.functions';
-import { COURSE_SAFE_FIELDS } from '@/lib/course-position';
+import { PlanningAffichage } from '@/components/planning';
+import { prochainesSeances } from '@/lib/planning';
 
 export const Route = createFileRoute("/_authenticated/famille/")({
   head: () => ({ meta: [
@@ -83,19 +83,21 @@ function EspaceFamille() {
     },
   });
 
-  const { data: cours } = useQuery({
-    queryKey: ["cours-famille", famille?.id],
+  const { data: affectationsFamille } = useQuery({
+    queryKey: ["affectations-famille", famille?.id],
     enabled: !!famille?.id,
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("cours")
-        .select(`${COURSE_SAFE_FIELDS}, enfants(prenom)`)
-        .order("date_cours", { ascending: true })
-        .limit(10);
+        .from("affectations")
+        .select("id, enfant_id, planning, enfants(prenom)")
+        .eq("actif", true);
       if (error) throw error;
       return data ?? [];
     },
   });
+  const seances = prochainesSeances(affectationsFamille ?? []).slice(0, 8);
+  const prenomEnfant = (id: string) =>
+    (affectationsFamille ?? []).find((a) => a.enfant_id === id)?.enfants?.prenom ?? "Enfant";
 
   const { data: avis } = useQuery({
     queryKey: ["avis-famille", famille?.id],
@@ -338,29 +340,35 @@ function EspaceFamille() {
         )}
       </Bloc>
 
-      <Bloc titre="Prochains cours">
-        {!cours || cours.length === 0 ? (
-          <EtatVide texte="Aucun cours planifié." />
+      <Bloc titre="Planning de la semaine">
+        {!affectationsFamille || affectationsFamille.length === 0 ? (
+          <EtatVide texte="Aucun maître affecté pour le moment." />
         ) : (
           <ul className="space-y-2">
-            {cours.map((c) => (
+            {affectationsFamille.map((a) => (
+              <li key={a.id} className="rounded-2xl border border-border bg-card p-3">
+                <p className="mb-1 text-sm font-semibold">{a.enfants?.prenom ?? "Enfant"}</p>
+                <PlanningAffichage planning={a.planning} vide="Planning pas encore défini par la structure." />
+              </li>
+            ))}
+          </ul>
+        )}
+      </Bloc>
+
+      <Bloc titre="Prochains cours">
+        {seances.length === 0 ? (
+          <EtatVide texte="Aucun cours prévu dans les deux prochaines semaines." />
+        ) : (
+          <ul className="space-y-2">
+            {seances.map((s) => (
               <li
-                key={c.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3"
+                key={`${s.enfant_id}-${s.date}-${s.debut}`}
+                className="rounded-2xl border border-border bg-card p-3"
               >
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold">
-                    {(c as { enfants?: { prenom: string } | null }).enfants?.prenom} ·{" "}
-                    {c.matiere ?? "Cours"}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {formatJourCourt(c.date_cours)} · {c.heure_debut?.slice(0, 5)}–
-                    {c.heure_fin?.slice(0, 5)}
-                  </p>
-                </div>
-                <StatutBadge ton={c.statut === "effectue" ? "succes" : "info"}>
-                  {libelleCours(c.statut)}
-                </StatutBadge>
+                <p className="truncate text-sm font-semibold">{prenomEnfant(s.enfant_id)}</p>
+                <p className="text-xs text-muted-foreground">
+                  {formatJourCourt(s.date)} · {s.debut}–{s.fin}
+                </p>
               </li>
             ))}
           </ul>

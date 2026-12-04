@@ -11,6 +11,7 @@ import { formatJourCourt } from "@/lib/format";
 import { COURSE_SAFE_FIELDS } from '@/lib/course-position';
 import { CoursePositionAdmin } from '@/components/course-position-admin';
 import { estDureeTresCourte } from '@/lib/pointage-rules';
+import { estHorsPlanning } from '@/lib/planning';
 
 export const Route = createFileRoute("/_authenticated/admin/cours")({
   head: () => ({ meta: [
@@ -46,16 +47,17 @@ function HistoriqueCours() {
     enabled: pret,
     refetchInterval: 3000,
     queryFn: async () => {
-      const [enfants, cours] = await Promise.all([
+      const [enfants, cours, affectations] = await Promise.all([
         supabase.from("enfants").select("id, prenom, nom, familles(nom)").order("prenom"),
         supabase
           .from("cours")
           .select(`${COURSE_SAFE_FIELDS}, enfants(prenom, nom), cours_positions(*), alertes(verifie_at)`)
           .order("date_cours", { ascending: false })
           .limit(300),
+        supabase.from("affectations").select("enfant_id, maitre_id, date_debut, date_fin, planning"),
       ]);
-      if (enfants.error || cours.error) throw new Error('Impossible de lire les cours.');
-      return { enfants: enfants.data ?? [], cours: cours.data ?? [] };
+      if (enfants.error || cours.error || affectations.error) throw new Error('Impossible de lire les cours.');
+      return { enfants: enfants.data ?? [], cours: cours.data ?? [], affectations: affectations.data ?? [] };
     },
   });
 
@@ -119,6 +121,9 @@ function HistoriqueCours() {
                       <StatutBadge ton="info">
                         <Clock className="mr-1 h-3 w-3" /> Temps réel
                       </StatutBadge>
+                    )}
+                    {estHorsPlanning(c, data?.affectations ?? []) && (
+                      <StatutBadge ton="neutre">Hors planning</StatutBadge>
                     )}
                     {estDureeTresCourte(c.debut_reel, c.fin_reelle) && (
                       <StatutBadge ton="alerte">Durée très courte</StatutBadge>

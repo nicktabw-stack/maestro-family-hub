@@ -14,6 +14,8 @@ import { demarrerCoursAvecPosition, terminerCoursEtNotifier, saisirCoursEtNotifi
 import { captureCoursePosition, COURSE_SAFE_FIELDS } from '@/lib/course-position';
 import { Button } from '@/components/ui/button';
 import { validerSaisieManuelle } from '@/lib/pointage-rules';
+import { PlanningAffichage } from '@/components/planning';
+import { estHorsPlanning } from '@/lib/planning';
 
 export const Route = createFileRoute("/_authenticated/maitre")({
   head: () => ({ meta: [
@@ -33,6 +35,7 @@ const champ =
 type CoursRow = {
   id: string;
   enfant_id: string;
+  maitre_id: string;
   date_cours: string;
   heure_debut: string | null;
   heure_fin: string | null;
@@ -97,9 +100,8 @@ function EspaceMaitre() {
       if (!maitre) return [];
       const { data, error } = await supabase
         .from("affectations")
-        .select("id, enfant_id, enfants(prenom, nom, niveau)")
-        .eq("maitre_id", maitre.id)
-        .eq("actif", true);
+        .select("id, enfant_id, maitre_id, date_debut, date_fin, actif, planning, enfants(prenom, nom, niveau)")
+        .eq("maitre_id", maitre.id);
       if (error) throw error;
       return data ?? [];
     },
@@ -216,11 +218,11 @@ function EspaceMaitre() {
 
       <section className="mt-5">
         <h2 className="mb-2 text-sm font-bold">Mes élèves</h2>
-        {!affectations || affectations.length === 0 ? (
+        {!affectations || !affectations.some((a) => a.actif) ? (
           <EtatVide texte="Aucun enfant ne vous est affecté pour le moment." />
         ) : (
           <ul className="space-y-2">
-            {affectations.map((a) => {
+            {affectations.filter((a) => a.actif).map((a) => {
               const enfant = (a as { enfants?: { prenom: string; nom: string | null; niveau: string | null } | null })
                 .enfants;
               const actif = enCoursParEnfant.get(a.enfant_id);
@@ -234,6 +236,11 @@ function EspaceMaitre() {
                       <p className="text-xs text-muted-foreground">{enfant?.niveau ?? "Niveau non précisé"}</p>
                     </div>
                     {actif ? <StatutBadge ton="info">Cours en cours</StatutBadge> : null}
+                  </div>
+
+                  <div className="mt-3 rounded-xl bg-muted/50 p-3">
+                    <p className="mb-1 text-xs font-bold">Mon planning</p>
+                    <PlanningAffichage planning={a.planning} vide="Planning pas encore défini par la structure." />
                   </div>
 
                   <div className="mt-3 grid grid-cols-2 gap-2">
@@ -332,6 +339,7 @@ function EspaceMaitre() {
                     <StatutBadge ton={c.saisie_manuelle ? "alerte" : "succes"}>
                       {c.saisie_manuelle ? "Saisie manuelle" : libelleCours(c.statut)}
                     </StatutBadge>
+                    {estHorsPlanning(c, affectations ?? []) && <StatutBadge ton="neutre">Hors planning</StatutBadge>}
                   </div>
                 </div>
               </li>

@@ -9,6 +9,7 @@ import { EcranAttenteAdmin, useGardeAdmin } from "@/components/garde-admin";
 import { StatutBadge } from "@/components/statut-badge";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { PlanningAffichage, PlanningEditeur } from "@/components/planning";
 
 export const Route = createFileRoute("/_authenticated/admin/affectations")({
   head: () => ({ meta: [
@@ -236,6 +237,12 @@ function AdminAffectations() {
                     {a.actif ? "En cours" : "Terminée"}
                   </StatutBadge>
                 </div>
+
+                {a.actif ? (
+                  <PlanningEditeur key={JSON.stringify(a.planning)} affectationId={a.id} planning={a.planning} />
+                ) : (
+                  <div className="mt-2"><PlanningAffichage planning={a.planning} /></div>
+                )}
 
                 {a.actif ? (
                   <div className="mt-3 flex gap-2">

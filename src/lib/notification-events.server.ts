@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
 
 // Called only after the authenticated RPC has verified ownership of the action.
-export async function dispatchNotification(kind: 'cours_termine' | 'paiement_signale', resourceId: string, actorId: string) {
+export async function dispatchNotification(kind: 'cours_termine' | 'paiement_signale' | 'suppression_demandee', resourceId: string, actorId: string) {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
   const { data: event, error } = await supabaseAdmin.from('push_events').select('*').eq('kind', kind).eq('resource_id', resourceId).eq('actor_id', actorId).maybeSingle();
   if (error) throw new Error('Impossible de lire la notification à envoyer.');

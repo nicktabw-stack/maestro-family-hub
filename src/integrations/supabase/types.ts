@@ -83,6 +83,7 @@ export type Database = {
         Row: {
           cours_id: string | null
           created_at: string
+          demande_id: string | null
           famille_id: string | null
           id: string
           lue: boolean
@@ -98,6 +99,7 @@ export type Database = {
         Insert: {
           cours_id?: string | null
           created_at?: string
+          demande_id?: string | null
           famille_id?: string | null
           id?: string
           lue?: boolean
@@ -112,6 +114,7 @@ export type Database = {
         Update: {
           cours_id?: string | null
           created_at?: string
+          demande_id?: string | null
           famille_id?: string | null
           id?: string
           lue?: boolean
@@ -129,6 +132,13 @@ export type Database = {
             columns: ["cours_id"]
             isOneToOne: false
             referencedRelation: "cours"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "alertes_demande_id_fkey"
+            columns: ["demande_id"]
+            isOneToOne: false
+            referencedRelation: "demandes_suppression"
             referencedColumns: ["id"]
           },
           {
@@ -355,6 +365,46 @@ export type Database = {
           },
         ]
       }
+      demandes_suppression: {
+        Row: {
+          created_at: string
+          id: string
+          message_admin: string | null
+          nom_complet: string
+          resolved_at: string | null
+          resolved_by: string | null
+          role: Database["public"]["Enums"]["app_role"]
+          statut: string
+          updated_at: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message_admin?: string | null
+          nom_complet: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          role: Database["public"]["Enums"]["app_role"]
+          statut?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message_admin?: string | null
+          nom_complet?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
+          statut?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       enfants: {
         Row: {
           actif: boolean
@@ -459,6 +509,7 @@ export type Database = {
         Row: {
           bio: string | null
           cni_path: string | null
+          compte_actif: boolean
           created_at: string
           cv_path: string | null
           diplome_path: string | null
@@ -477,6 +528,7 @@ export type Database = {
         Insert: {
           bio?: string | null
           cni_path?: string | null
+          compte_actif?: boolean
           created_at?: string
           cv_path?: string | null
           diplome_path?: string | null
@@ -494,6 +546,7 @@ export type Database = {
         Update: {
           bio?: string | null
           cni_path?: string | null
+          compte_actif?: boolean
           created_at?: string
           cv_path?: string | null
           diplome_path?: string | null
@@ -744,6 +797,10 @@ export type Database = {
       claim_admin_role: { Args: Record<PropertyKey, never>; Returns: boolean }
       confirmer_cours: { Args: { _cours_id: string }; Returns: undefined }
       current_maitre_id: { Args: Record<PropertyKey, never>; Returns: string }
+      demander_suppression_compte: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       demarrer_cours: {
         Args: {
           _enfant_id: string
@@ -755,6 +812,10 @@ export type Database = {
       }
       enregistrer_position_cours: {
         Args: { _cours: string; _phase: string; _position: Json }
+        Returns: undefined
+      }
+      finaliser_suppression_compte: {
+        Args: { _admin_id: string; _famille_id: string; _user_id: string }
         Returns: undefined
       }
       has_role: {

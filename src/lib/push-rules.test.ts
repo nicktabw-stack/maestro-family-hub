@@ -15,8 +15,9 @@ describe('Firebase web push', () => {
     strictEqual(requiresHomeScreen(true, false), true);
     strictEqual(requiresHomeScreen(true, true), false);
   });
-  it('counts only signaled payments and pending teacher files', () => {
-    strictEqual(attentionCount(2, 3), 5);
+  it('counts signaled payments, pending teacher files and deletion requests', () => {
+    strictEqual(attentionCount(2, 3, 1), 6);
+    strictEqual(attentionCount(0, 0, 2), 2);
     strictEqual(attentionCount(0, 0), 0);
   });
   it('derives sender id from Firebase app id', () => {

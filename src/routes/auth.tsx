@@ -131,8 +131,10 @@ function FormConnexion({ onMode }: { onMode: (m: Mode) => void }) {
         password: motDePasse,
       });
       if (error) {
-        const message =
-          error.message.toLowerCase().includes("email not confirmed")
+        const detail = error.message.toLowerCase();
+        const message = detail.includes("banned") || detail.includes("disabled")
+          ? "Ce compte est désactivé. Contactez la structure pour le réactiver."
+          : detail.includes("email not confirmed")
             ? "Votre adresse e-mail n'est pas encore confirmée."
             : "E-mail ou mot de passe incorrect.";
         setErreur(message);

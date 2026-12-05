@@ -71,6 +71,20 @@
       "when": 1796287750459,
       "tag": "0009_affectation_planning",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796433398933,
+      "tag": "0010_gestion_comptes_et_suppressions",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796433421448,
+      "tag": "0011_etat_activation_maitre",
+      "breakpoints": true
     }
   ]
 }

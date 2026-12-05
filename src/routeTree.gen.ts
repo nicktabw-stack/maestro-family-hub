@@ -22,6 +22,8 @@ import { Route as AuthenticatedAdminFamillesRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminMaitresRouteImport } from './routes/_authenticated/admin/maitres'
 import { Route as AuthenticatedFamilleIndexRouteImport } from './routes/_authenticated/famille/index'
 import { Route as AuthenticatedFamilleCoursRouteImport } from './routes/_authenticated/famille/cours'
+import { Route as AuthenticatedFamilleProfilRouteImport } from './routes/_authenticated/famille/profil'
+import { Route as AuthenticatedMaitreProfilRouteImport } from './routes/_authenticated/maitre_.profil'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -92,6 +94,18 @@ const AuthenticatedFamilleCoursRoute =
     path: '/famille/cours',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedFamilleProfilRoute =
+  AuthenticatedFamilleProfilRouteImport.update({
+    id: '/famille/profil',
+    path: '/famille/profil',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMaitreProfilRoute =
+  AuthenticatedMaitreProfilRouteImport.update({
+    id: '/maitre_/profil',
+    path: '/maitre/profil',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -104,6 +118,8 @@ export interface FileRoutesByFullPath {
   '/admin/familles': typeof AuthenticatedAdminFamillesRoute
   '/admin/maitres': typeof AuthenticatedAdminMaitresRoute
   '/famille/cours': typeof AuthenticatedFamilleCoursRoute
+  '/famille/profil': typeof AuthenticatedFamilleProfilRoute
+  '/maitre/profil': typeof AuthenticatedMaitreProfilRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/famille/': typeof AuthenticatedFamilleIndexRoute
 }
@@ -118,6 +134,8 @@ export interface FileRoutesByTo {
   '/admin/familles': typeof AuthenticatedAdminFamillesRoute
   '/admin/maitres': typeof AuthenticatedAdminMaitresRoute
   '/famille/cours': typeof AuthenticatedFamilleCoursRoute
+  '/famille/profil': typeof AuthenticatedFamilleProfilRoute
+  '/maitre/profil': typeof AuthenticatedMaitreProfilRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/famille': typeof AuthenticatedFamilleIndexRoute
 }
@@ -134,6 +152,8 @@ export interface FileRoutesById {
   '/_authenticated/admin/familles': typeof AuthenticatedAdminFamillesRoute
   '/_authenticated/admin/maitres': typeof AuthenticatedAdminMaitresRoute
   '/_authenticated/famille/cours': typeof AuthenticatedFamilleCoursRoute
+  '/_authenticated/famille/profil': typeof AuthenticatedFamilleProfilRoute
+  '/_authenticated/maitre_/profil': typeof AuthenticatedMaitreProfilRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/famille/': typeof AuthenticatedFamilleIndexRoute
 }
@@ -150,6 +170,8 @@ export interface FileRouteTypes {
     | '/admin/familles'
     | '/admin/maitres'
     | '/famille/cours'
+    | '/famille/profil'
+    | '/maitre/profil'
     | '/admin/'
     | '/famille/'
   fileRoutesByTo: FileRoutesByTo
@@ -164,6 +186,8 @@ export interface FileRouteTypes {
     | '/admin/familles'
     | '/admin/maitres'
     | '/famille/cours'
+    | '/famille/profil'
+    | '/maitre/profil'
     | '/admin'
     | '/famille'
   id:
@@ -179,6 +203,8 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/familles'
     | '/_authenticated/admin/maitres'
     | '/_authenticated/famille/cours'
+    | '/_authenticated/famille/profil'
+    | '/_authenticated/maitre_/profil'
     | '/_authenticated/admin/'
     | '/_authenticated/famille/'
   fileRoutesById: FileRoutesById
@@ -283,6 +309,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFamilleCoursRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/famille/profil': {
+      id: '/_authenticated/famille/profil'
+      path: '/famille/profil'
+      fullPath: '/famille/profil'
+      preLoaderRoute: typeof AuthenticatedFamilleProfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/maitre_/profil': {
+      id: '/_authenticated/maitre_/profil'
+      path: '/maitre/profil'
+      fullPath: '/maitre/profil'
+      preLoaderRoute: typeof AuthenticatedMaitreProfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -294,6 +334,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminFamillesRoute: typeof AuthenticatedAdminFamillesRoute
   AuthenticatedAdminMaitresRoute: typeof AuthenticatedAdminMaitresRoute
   AuthenticatedFamilleCoursRoute: typeof AuthenticatedFamilleCoursRoute
+  AuthenticatedFamilleProfilRoute: typeof AuthenticatedFamilleProfilRoute
+  AuthenticatedMaitreProfilRoute: typeof AuthenticatedMaitreProfilRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedFamilleIndexRoute: typeof AuthenticatedFamilleIndexRoute
 }
@@ -306,6 +348,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminFamillesRoute: AuthenticatedAdminFamillesRoute,
   AuthenticatedAdminMaitresRoute: AuthenticatedAdminMaitresRoute,
   AuthenticatedFamilleCoursRoute: AuthenticatedFamilleCoursRoute,
+  AuthenticatedFamilleProfilRoute: AuthenticatedFamilleProfilRoute,
+  AuthenticatedMaitreProfilRoute: AuthenticatedMaitreProfilRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedFamilleIndexRoute: AuthenticatedFamilleIndexRoute,
 }

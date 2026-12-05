@@ -12,8 +12,8 @@ export function requiresHomeScreen(isAppleMobile: boolean, standalone: boolean) 
   return isAppleMobile && !standalone;
 }
 
-export function attentionCount(paiements: number, dossiers: number) {
-  return paiements + dossiers;
+export function attentionCount(paiements: number, dossiers: number, suppressions = 0) {
+  return paiements + dossiers + suppressions;
 }
 
 export function notificationLink(path: unknown, origin: string) {

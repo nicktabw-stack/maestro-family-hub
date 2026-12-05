@@ -1,3 +1,12 @@
+# Gestion des comptes
+- [ ] Ajouter les pages Mon profil famille et maître, coordonnées modifiables et changement de mot de passe.
+- [ ] Protéger le rôle, le statut et le tarif contre les modifications par l’utilisateur.
+- [ ] Ajouter la désactivation/réactivation des accès et la suppression admin avec nom confirmé.
+- [ ] Effacer les comptes, données personnelles, documents et cours associés ; conserver les paiements anonymisés.
+- [ ] Ajouter les demandes de suppression avec mot de passe, alerte, pastille et notification admin.
+- [ ] Permettre à l’admin d’accepter ou refuser une demande avec message.
+- [ ] Tester les règles et vérifier les écrans et parcours disponibles.
+
 # Corrections paiements
 - [x] Compléter les captures GPS début, fin et saisie manuelle avec précision et niveaux.
 - [x] Réserver les résultats de position à l’admin, y compris les accès aux données.

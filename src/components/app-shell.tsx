@@ -23,10 +23,14 @@ const NAV: Record<Role, NavItem[]> = {
     { to: "/admin/affectations", label: "Affect." },
     { to: "/admin/cours", label: "Cours" },
   ],
-  maitre: [{ to: "/maitre", label: "Mon espace" }],
+  maitre: [
+    { to: "/maitre", label: "Mon espace" },
+    { to: "/maitre/profil", label: "Mon profil" },
+  ],
   famille: [
     { to: "/famille", label: "Mon espace" },
-    { to: "/famille/cours", label: "Cours à confirmer" },
+    { to: "/famille/cours", label: "Cours" },
+    { to: "/famille/profil", label: "Mon profil" },
   ],
 };
 
@@ -49,7 +53,7 @@ export function AppShell({
   const removeDevice = useServerFn(removePushDevice);
   const [logoutError, setLogoutError] = useState("");
   const { data: attention } = useQuery({ ...adminAttentionOptions, enabled: role === 'admin' });
-  const totalAttention = attentionCount(attention?.paiements.length ?? 0, attention?.dossiers ?? 0);
+  const totalAttention = attentionCount(attention?.paiements.length ?? 0, attention?.dossiers ?? 0, attention?.suppressions ?? 0);
 
   async function seDeconnecter() {
     setLogoutError("");

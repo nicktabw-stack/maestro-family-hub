@@ -7,7 +7,7 @@ export function peutSupprimerCompte(estAdmin: boolean, adminId: string, cibleId:
 }
 
 export function motDePasseValide(motDePasse: string, confirmation: string) {
-  if (motDePasse.length < 8) return 'Le nouveau mot de passe doit contenir au moins 8 caractères.';
-  if (motDePasse !== confirmation) return 'Les deux mots de passe ne correspondent pas.';
+  if (motDePasse.length < 8) return "Le nouveau mot de passe doit contenir au moins 8 caractères.";
+  if (motDePasse !== confirmation) return "Les deux mots de passe ne correspondent pas.";
   return null;
 }

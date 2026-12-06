@@ -796,11 +796,8 @@ export type Database = {
     Functions: {
       claim_admin_role: { Args: Record<PropertyKey, never>; Returns: boolean }
       confirmer_cours: { Args: { _cours_id: string }; Returns: undefined }
+      creer_demande_suppression: { Args: { _user_id: string }; Returns: string }
       current_maitre_id: { Args: Record<PropertyKey, never>; Returns: string }
-      demander_suppression_compte: {
-        Args: Record<PropertyKey, never>
-        Returns: string
-      }
       demarrer_cours: {
         Args: {
           _enfant_id: string

@@ -245,7 +245,7 @@ function AdminMaitres() {
                   </div>
                 </div>
               ) : null}
-              {m.profil?.full_name ? <GestionCompteAdmin userId={m.user_id} nom={m.profil.full_name} actif={m.compte_actif} /> : null}
+              <GestionCompteAdmin userId={m.user_id} nom={m.profil?.full_name ?? ''} actif={m.compte_actif} />
             </article>
           ))
         )}

@@ -318,7 +318,7 @@ function AdminFamilles() {
                       enCours={ajouterEnfant.isPending}
                       onAjouter={(v) => ajouterEnfant.mutate({ famille_id: f.id, ...v })}
                     />
-                    {f.user_id && f.nom ? <GestionCompteAdmin userId={f.user_id} nom={f.nom} actif={f.actif} /> : null}
+                    {f.user_id ? <GestionCompteAdmin userId={f.user_id} nom={f.nom} actif={f.actif} /> : null}
                   </div>
                 ) : null}
               </article>

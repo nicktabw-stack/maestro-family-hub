@@ -92,6 +92,13 @@
       "when": 1796515524548,
       "tag": "0012_anonymiser_alertes_suppression",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796515603855,
+      "tag": "0013_reserver_demande_suppression_au_serveur",
+      "breakpoints": true
     }
   ]
 }

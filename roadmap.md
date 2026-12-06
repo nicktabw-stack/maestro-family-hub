@@ -1,11 +1,12 @@
 # Gestion des comptes
-- [ ] Ajouter les pages Mon profil famille et maître, coordonnées modifiables et changement de mot de passe.
-- [ ] Protéger le rôle, le statut et le tarif contre les modifications par l’utilisateur.
-- [ ] Ajouter la désactivation/réactivation des accès et la suppression admin avec nom confirmé.
-- [ ] Effacer les comptes, données personnelles, documents et cours associés ; conserver les paiements anonymisés.
-- [ ] Ajouter les demandes de suppression avec mot de passe, alerte, pastille et notification admin.
-- [ ] Permettre à l’admin d’accepter ou refuser une demande avec message.
-- [ ] Tester les règles et vérifier les écrans et parcours disponibles.
+- [x] Ajouter les pages Mon profil famille et maître, coordonnées modifiables et changement de mot de passe.
+- [x] Protéger le rôle, le statut et le tarif contre les modifications par l’utilisateur.
+- [x] Ajouter la désactivation/réactivation des accès et la suppression admin avec nom confirmé.
+- [x] Effacer les comptes, données personnelles, documents et cours associés ; conserver les paiements anonymisés.
+- [x] Ajouter les demandes de suppression avec mot de passe, alerte, pastille et notification admin.
+- [x] Permettre à l’admin d’accepter ou refuser une demande avec message.
+- [x] Tester les règles, la sécurité des nouvelles fonctions et les accès publics aux routes.
+- [ ] Vérifier le parcours connecté complet avec suppression réelle : création d’un compte d’essai refusée.
 
 # Corrections paiements
 - [x] Compléter les captures GPS début, fin et saisie manuelle avec précision et niveaux.

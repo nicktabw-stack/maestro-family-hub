@@ -96,7 +96,7 @@ export const supprimerCompteDefinitivement = createServerFn({ method: 'POST' })
     }
     const { error: deleteError } = await supabaseAdmin.auth.admin.deleteUser(data.userId);
     if (deleteError) throw new Error('Le compte de connexion n’a pas pu être supprimé. Réessayez.');
-    const { error: purgeError } = await supabaseAdmin.rpc('finaliser_suppression_compte', { _user_id: data.userId, _famille_id: famille?.id ?? null, _admin_id: context.userId });
+    const { error: purgeError } = await supabaseAdmin.rpc('finaliser_suppression_compte', { _user_id: data.userId, _famille_id: famille?.id ?? '00000000-0000-0000-0000-000000000000', _admin_id: context.userId });
     if (purgeError) throw new Error('Le compte est supprimé, mais le nettoyage des données doit être repris par la structure.');
     return { ok: true };
   });

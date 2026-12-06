@@ -26,7 +26,7 @@ export function SuppressionDefinitiveAdmin({ userId, nom, libelle = 'Supprimer d
   });
 
   return <div className="mt-3 rounded-xl border border-destructive/30 bg-destructive/5 p-3">
-    <button type="button" onClick={() => { setOuvert(!ouvert); setMessage(''); }} className="text-xs font-semibold text-destructive">Supprimer définitivement</button>
+    <button type="button" onClick={() => { setOuvert(!ouvert); setMessage(''); }} className="text-xs font-semibold text-destructive">{libelle}</button>
     {ouvert && <div className="mt-3 space-y-2">
       <p className="text-xs text-muted-foreground">Cette action efface le compte, les données personnelles, les documents et les cours. Les paiements sont conservés sans nom. Tapez <strong>{nom}</strong> pour confirmer.</p>
       <input aria-label={`Nom de confirmation pour ${nom}`} value={saisie} onChange={(event) => setSaisie(event.target.value)} className="h-10 w-full rounded-xl border border-input bg-card px-3 text-sm outline-none focus:border-destructive" placeholder={nom} />

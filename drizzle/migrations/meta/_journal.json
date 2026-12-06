@@ -85,6 +85,13 @@
       "when": 1796433421448,
       "tag": "0011_etat_activation_maitre",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796515524548,
+      "tag": "0012_anonymiser_alertes_suppression",
+      "breakpoints": true
     }
   ]
 }

@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { COURSE_SAFE_FIELDS } from '@/lib/course-position';
 import { VerifyCoursePositionButton } from '@/components/course-position-admin';
 import { EcranAttenteAdmin, useGardeAdmin } from "@/components/garde-admin";
+import { DemandesSuppressionAdmin } from "@/components/demandes-suppression-admin";
 import {
   StatutBadge,
   libelleCours,
@@ -49,7 +50,7 @@ function SyntheseAdmin() {
     enabled: pret,
     refetchInterval: ACTUALISATION_PAIEMENTS_MS,
     queryFn: async () => {
-      const [familles, paiements, cours, dossiers, alertes] = await Promise.all([
+      const [familles, paiements, cours, dossiers, alertes, demandes] = await Promise.all([
         supabase.from("familles").select("id, nom").eq("actif", true),
         supabase.from("paiements").select("*, familles(nom)").eq("mois", mois),
         supabase
@@ -64,7 +65,9 @@ function SyntheseAdmin() {
           .select("*, cours(confirme_famille)")
           .eq("lue", false)
           .neq('type', 'Paiement signalé')
+          .neq('type', 'Demande de suppression')
           .order("created_at", { ascending: false }),
+        supabase.from('demandes_suppression').select('id, user_id, nom_complet, role, created_at').eq('statut', 'en_attente').order('created_at', { ascending: false }),
       ]);
       return {
         familles: familles.data ?? [],
@@ -72,6 +75,7 @@ function SyntheseAdmin() {
         cours: cours.data ?? [],
         dossiersEnAttente: dossiers.data?.length ?? 0,
         alertes: alertes.data ?? [],
+        demandes: demandes.data ?? [],
       };
     },
   });
@@ -144,6 +148,8 @@ function SyntheseAdmin() {
           Affectations
         </Link>
       </nav>
+
+      <DemandesSuppressionAdmin demandes={data?.demandes ?? []} />
 
       {sansPaiement > 0 ? (
         <p className="mt-3 rounded-2xl bg-warning/15 p-3 text-sm text-warning-foreground">

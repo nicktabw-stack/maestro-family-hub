@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { geolocationErrorMessage, getCurrentPosition } from "@/lib/geolocation";
 import { ACTUALISATION_PAIEMENTS_MS, montantPaiementConfirme } from "@/lib/paiement";
 import { confirmerReceptionPaiement } from "@/lib/paiement-actions";
+import { GestionCompteAdmin } from "@/components/gestion-compte-admin";
 
 export const Route = createFileRoute("/_authenticated/admin/familles")({
   validateSearch: (search: Record<string, unknown>) => ({ famille: typeof search['famille'] === 'string' ? search['famille'] : '' }),
@@ -79,15 +80,6 @@ function AdminFamilles() {
       queryClient.invalidateQueries({ queryKey: ["admin-familles"] });
     },
     onError: () => toast.error("Ajout impossible"),
-  });
-
-  const basculerActif = useMutation({
-    mutationFn: async ({ id, actif }: { id: string; actif: boolean }) => {
-      const { error } = await supabase.from("familles").update({ actif }).eq("id", id);
-      if (error) throw error;
-    },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-familles"] }),
-    onError: () => toast.error("Modification impossible"),
   });
 
   const enregistrerGps = useMutation({
@@ -269,14 +261,8 @@ function AdminFamilles() {
                   <div className="border-t border-border p-4">
                     <div className="mb-3 flex items-center justify-between gap-2">
                       <span className="text-xs text-muted-foreground">
-                        {f.actif ? "Famille active" : "Famille inactive"}
+                        {f.user_id ? (f.actif ? "Famille active" : "Famille inactive") : "Compte supprimé — paiements conservés"}
                       </span>
-                      <button
-                        onClick={() => basculerActif.mutate({ id: f.id, actif: !f.actif })}
-                        className="rounded-xl border border-border px-3 py-1.5 text-xs font-semibold"
-                      >
-                        {f.actif ? "Désactiver" : "Réactiver"}
-                      </button>
                     </div>
 
                     {enfants.length === 0 ? (
@@ -332,6 +318,7 @@ function AdminFamilles() {
                       enCours={ajouterEnfant.isPending}
                       onAjouter={(v) => ajouterEnfant.mutate({ famille_id: f.id, ...v })}
                     />
+                    {f.user_id && f.nom ? <GestionCompteAdmin userId={f.user_id} nom={f.nom} actif={f.actif} /> : null}
                   </div>
                 ) : null}
               </article>

@@ -9,6 +9,7 @@ import { EcranAttenteAdmin, useGardeAdmin } from "@/components/garde-admin";
 import { StatutBadge, libelleMaitre, tonMaitre } from "@/components/statut-badge";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { GestionCompteAdmin } from "@/components/gestion-compte-admin";
 
 export const Route = createFileRoute("/_authenticated/admin/maitres")({
   head: () => ({ meta: [
@@ -210,6 +211,8 @@ function AdminMaitres() {
                 </p>
               ) : null}
 
+              <p className="mt-3 text-xs text-muted-foreground">{m.compte_actif ? "Connexion autorisée" : "Compte désactivé : connexion bloquée"}</p>
+
               {m.statut === "en_attente" ? (
                 <div className="mt-3 space-y-2">
                   <input
@@ -242,6 +245,7 @@ function AdminMaitres() {
                   </div>
                 </div>
               ) : null}
+              {m.profil?.full_name ? <GestionCompteAdmin userId={m.user_id} nom={m.profil.full_name} actif={m.compte_actif} /> : null}
             </article>
           ))
         )}

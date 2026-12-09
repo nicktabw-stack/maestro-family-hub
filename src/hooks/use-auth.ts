@@ -33,8 +33,10 @@ export function useRole(userId: string | undefined) {
     queryKey: ["role", userId],
     enabled: !!userId,
     queryFn: async (): Promise<Role | null> => {
-      await supabase.rpc("claim_admin_role");
-      const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", userId!);
+      const { data, error } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", userId!);
       if (error) throw error;
       const roles = (data ?? []).map((r) => r.role as Role);
       if (roles.includes("admin")) return "admin";

@@ -1,32 +1,11 @@
-# Gestion des comptes
-- [x] Ajouter les pages Mon profil famille et maître, coordonnées modifiables et changement de mot de passe.
-- [x] Protéger le rôle, le statut et le tarif contre les modifications par l’utilisateur.
-- [x] Ajouter la désactivation/réactivation des accès et la suppression admin avec nom confirmé.
-- [x] Effacer les comptes, données personnelles, documents et cours associés ; conserver les paiements anonymisés.
-- [x] Ajouter les demandes de suppression avec mot de passe, alerte, pastille et notification admin.
-- [x] Permettre à l’admin d’accepter ou refuser une demande avec message.
-- [x] Tester les règles, la sécurité des nouvelles fonctions et les accès publics aux routes.
-- [ ] Vérifier le parcours connecté complet avec suppression réelle : création d’un compte d’essai refusée.
+# Audit de sécurité
+- [x] Lire les contrôles rapide et approfondi, vérifier les politiques actives, les fonctions et le stockage privé.
+- [x] Supprimer l’attribution admin par e-mail, renforcer les accès aux affectations, cours, avis et documents.
+- [x] Bloquer les confirmations parentales par les maîtres et les anciens raccourcis de pointage.
+- [x] Activer la protection des mots de passe compromis et exiger la confirmation des nouveaux e-mails.
+- [ ] Vérifier les accès réels, les tests et le parcours admin, puis rendre le bilan.
+- [ ] Valider une nouvelle inscription avec réception de l’e-mail : nécessite la boîte mail du destinataire.
 
-# Corrections paiements
-- [x] Compléter les captures GPS début, fin et saisie manuelle avec précision et niveaux.
-- [x] Réserver les résultats de position à l’admin, y compris les accès aux données.
-- [x] Garder une seule alerte rouge par cours jusqu’à vérification admin, indépendamment du parent.
-- [x] Tester les seuils, la capture GPS et son refus, les droits de lecture, les affichages admin mobile/ordinateur et la vérification d’une alerte temporaire ; supprimer l’essai.
-- [ ] Vérifier les trois pointages depuis un compte maître réel : création du compte temporaire refusée ; aucun accès maître autorisé pour ce test.
-- [x] Afficher l’invitation aux notifications à chaque connexion, avec report par session et installation iPhone.
-- [x] Envoyer côté serveur les notifications de fin de cours et de paiement signalé, sans doublons.
-- [x] Nettoyer les alertes traitées et synchroniser les listes et la pastille admin.
-- [x] Tester les règles et le parcours paiement → notification acceptée par Firebase → fiche famille → confirmation → disparition des alertes et de la pastille ; retirer l’essai.
-- [ ] Vérifier le parcours complet depuis un compte maître : compte d’essai refusé, aucun compte maître disponible pour ces essais.
-- [x] Ajouter l’installation sur l’écran d’accueil, sans mode hors connexion.
-- [x] Connecter Firebase, enregistrer les appareils et ajouter une notification de test.
-- [x] Vérifier les autorisations, le stockage sécurisé et les affichages mobile/ordinateur.
-- [ ] Vérifier la réception réelle sur un téléphone : navigateur de test refusant l’abonnement push ; publier puis activer et tester depuis l’application ouverte seule.
-- [x] Vérifier les trois problèmes dans l’application.
-- [x] Actualiser automatiquement les paiements côté admin et famille.
-- [x] Corriger le montant nul des paiements confirmés sans remplacer un montant positif historique.
-- [x] Remplacer le dernier texte « avant le » côté admin.
-- [x] Tester les règles et vérifier le parcours famille → admin, puis supprimer les données d’essai.
-- [x] Vérifier l’assistant, la modification du tarif et la fonction de signalement ; préserver les paiements déjà clôturés.
-- [x] Tester les corrections complémentaires et retirer uniquement les essais créés.
+# Vérifications restantes des demandes précédentes
+- [ ] Tester les pointages et une suppression réelle depuis des comptes d’essai autorisés : création précédemment refusée.
+- [ ] Vérifier la réception push sur un téléphone installé : nécessite un appareil compatible.

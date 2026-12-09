@@ -22,3 +22,9 @@
 - Store course location checks in an admin-only RLS table; grant only safe course columns to authenticated readers so non-admin queries cannot expose GPS or assessment data.
 - Capture each course phase through one authenticated atomic database action, reusing existing course and notification logic; course-linked unique alerts stay open until explicit admin verification.
 - Weekly schedules live in affectations.planning (jsonb, ISO weekdays 1-7); upcoming sessions and 'Hors planning' are derived in src/lib/planning.ts so all views agree.
+
+- Never grant admin by email or editable metadata; read existing user_roles through self-scoped has_role to prevent privilege escalation.
+- Teachers write courses only through pointer_cours; legacy helpers are not authenticated-callable and direct course writes are admin-only to protect parent confirmation and GPS capture.
+- Teacher document paths must be exactly an owner UUID folder and a filename, including server-side deletion, so privileged cleanup cannot affect other owners.
+- Email signups require confirmation; after signing in, unassigned users complete their dossier on /auth before accessing an account area.
+- GPS levels are derived from device-submitted coordinates and are evidence hints, never an attested proof of presence.

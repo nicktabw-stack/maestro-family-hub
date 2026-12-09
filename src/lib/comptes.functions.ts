@@ -3,7 +3,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
-import { confirmationSuppressionValide, peutSupprimerCompte } from "@/lib/compte-rules";
+import {
+  confirmationSuppressionValide,
+  documentAppartientAuCompte,
+  peutSupprimerCompte,
+} from "@/lib/compte-rules";
 
 async function verifierAdmin(context: { supabase: SupabaseClient<Database>; userId: string }) {
   const { data, error } = await context.supabase.rpc("has_role", {
@@ -146,7 +150,7 @@ export const supprimerCompteDefinitivement = createServerFn({ method: "POST" })
       throw new Error("Le nom saisi ne correspond pas exactement au compte.");
     if (maitre) {
       const documents = [maitre.cni_path, maitre.diplome_path, maitre.cv_path].filter(
-        (path): path is string => Boolean(path),
+        (path): path is string => Boolean(path && documentAppartientAuCompte(path, data.userId)),
       );
       if (documents.length) {
         const { error } = await supabaseAdmin.storage.from("documents-maitres").remove(documents);

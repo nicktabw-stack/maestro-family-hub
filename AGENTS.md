@@ -28,3 +28,5 @@
 - Teacher document paths must be exactly an owner UUID folder and a filename, including server-side deletion, so privileged cleanup cannot affect other owners.
 - Email signups require confirmation; after signing in, unassigned users complete their dossier on /auth before accessing an account area.
 - GPS levels are derived from device-submitted coordinates and are evidence hints, never an attested proof of presence.
+- Import only @firebase/app and @firebase/messaging dynamically for web push; avoid the full Firebase package because unused Firestore dependencies increase security exposure.
+- Run read-only live access regression tests with scripts/check-security.py after obtaining an authorized local session; the default unit suite skips them without explicit credentials.
